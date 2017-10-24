@@ -11,3 +11,4 @@ local function DrawWeaponHUD()
 	draw.SimpleText("> ", "DermaDefault", 64 + 16 * iCurSlot, 24 + 12 * iCurPos, color_white, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
 end
 ```
+![](https://i.imgur.com/XANlmbT.png)
