@@ -1,0 +1,1 @@
+Feel free to add your custom weapon selector example here; just create a new wiki page with the code.
