@@ -1,1 +1,1 @@
-Welcome to the Weapon-Switcher-Skeleton wiki!
+See the sidebar for examples.
