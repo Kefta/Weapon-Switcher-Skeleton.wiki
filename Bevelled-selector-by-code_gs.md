@@ -27,14 +27,14 @@ local x, y
 local iFrameWidth, iFrameCenter, iBoxHeight
 
 local function ResolutionChanged()
-	uWidth = ScrW()
-	uHeight = ScrH()
-	x = uWidth * FRAME_WIDTH_INV
-	y = uHeight * FRAME_OFFSET
+	iWidth = ScrW()
+	iHeight = ScrH()
+	x = iWidth * FRAME_WIDTH_INV
+	y = iHeight * FRAME_OFFSET
 	
-	iFrameWidth = uWidth * FRAME_WIDTH
-	iFrameCenter = x + uFrameWidth / 2
-	iBoxHeight = uHeight * FRAME_HEIGHT
+	iFrameWidth = iWidth * FRAME_WIDTH
+	iFrameCenter = x + iFrameWidth / 2
+	iBoxHeight = iHeight * FRAME_HEIGHT
 end
 
 -- https://github.com/Facepunch/garrysmod-requests/issues/432
@@ -51,7 +51,7 @@ end)
 
 local function DrawHUD()
 	draw.RoundedBoxEx(BOX_CORNER_RADIUS, x, y, iFrameWidth, iBoxHeight, colTitleBox, true, false, false, false)
-	draw.SimpleTextOutlined("Slot " .. iCurSlot, "Trebuchet18", uFrameCenter, y, colTitleText, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 0, colTitleTextOutline)
+	draw.SimpleTextOutlined("Slot " .. iCurSlot, "Trebuchet18", iFrameCenter, y, colTitleText, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 0, colTitleTextOutline)
 
 	local tSlot = tCache[iCurSlot]
 	local iSlotWeapons = tCacheLength[iCurSlot]
@@ -75,7 +75,7 @@ local function DrawHUD()
 		if (pWeapon:IsValid()) then
 			iCurHeight = iCurHeight + iBoxHeight
 			draw.RoundedBoxEx(BOX_CORNER_RADIUS, x, iCurHeight, iFrameWidth, iBoxHeight, colLabelBox, false, false, false, false)
-			draw.SimpleTextOutlined(pWeapon:GetPrintName(), "Trebuchet18", uFrameCenter, iCurHeight, iCurPos == i and colLabelTextActive or colLabelTextInactive, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 0, colLabelTextOutline)
+			draw.SimpleTextOutlined(pWeapon:GetPrintName(), "Trebuchet18", iFrameCenter, iCurHeight, iCurPos == i and colLabelTextActive or colLabelTextInactive, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 0, colLabelTextOutline)
 		end
 	end
 end
