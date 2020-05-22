@@ -37,6 +37,7 @@ local function ResolutionChanged()
 	iBoxHeight = iHeight * FRAME_HEIGHT
 end
 
+ResolutionChanged()
 hook.Add("OnScreenSizeChanged", "GS_WeaponSwitcher_Bevel", ResolutionChanged)
 
 local function DrawWeaponHUD()
