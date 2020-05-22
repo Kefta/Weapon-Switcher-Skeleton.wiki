@@ -37,19 +37,9 @@ local function ResolutionChanged()
 	iBoxHeight = iHeight * FRAME_HEIGHT
 end
 
--- https://github.com/Facepunch/garrysmod-requests/issues/432
-local tResolutionPanel = {
-	Base = "Panel",
-	PerformLayout = function()
-		ResolutionChanged()
-	end
-}
+hook.Add("OnScreenSizeChanged", "GS_WeaponSwitcher_Bevel", ResolutionChanged)
 
-hook.Add("Initialize", "GS_WeaponSwitcher_Bevel", function()
-    vgui.CreateFromTable(tResolutionPanel):ParentToHUD()
-end)
-
-local function DrawHUD()
+local function DrawWeaponHUD()
 	draw.RoundedBoxEx(BOX_CORNER_RADIUS, x, y, iFrameWidth, iBoxHeight, colTitleBox, true, false, false, false)
 	draw.SimpleTextOutlined("Slot " .. iCurSlot, "Trebuchet18", iFrameCenter, y, colTitleText, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 0, colTitleTextOutline)
 
@@ -78,17 +68,6 @@ local function DrawHUD()
 			draw.SimpleTextOutlined(pWeapon:GetPrintName(), "Trebuchet18", iFrameCenter, iCurHeight, iCurPos == i and colLabelTextActive or colLabelTextInactive, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 0, colLabelTextOutline)
 		end
 	end
-end
-
-local DrawWeaponHUD
-DrawWeaponHUD = function()
-	ResolutionChanged()
-	DrawHUD()
-	
-	-- Function that changes its own storage
-	-- Removes the need for an unnecessary check to see if SetupHUD has been called
-	-- by instead swapping out the function implementation after the first call
-	DrawWeaponHUD = DrawHUD
 end
 ```
 ![](https://i.imgur.com/b94S2YR.png)
